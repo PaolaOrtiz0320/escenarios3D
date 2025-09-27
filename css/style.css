@@ -1,0 +1,153 @@
+:root{
+  --brand:#7c3aed;   /* morado */
+  --brand-2:#22d3ee; /* cyan */
+  --glass: rgba(255,255,255,.06);
+  --border: rgba(255,255,255,.12);
+}
+
+html,body{height:100%}
+body{
+  font-family: Inter, system-ui, sans-serif;
+  background:#0b0f18;
+  background-image:
+    radial-gradient(800px 600px at 20% 0%, rgba(124,58,237,.25), transparent 60%),
+    radial-gradient(700px 500px at 90% 20%, rgba(34,211,238,.25), transparent 60%);
+  background-repeat: no-repeat;
+  background-size: cover;
+  animation: bgmove 30s ease-in-out infinite alternate;
+}
+@keyframes bgmove{
+  0%{background-position:0% 0%, 100% 0%;}
+  100%{background-position:30% 20%, 70% 30%;}
+}
+
+/* Navbar */
+.navbar{
+  backdrop-filter: blur(8px);
+  background: linear-gradient(180deg, rgba(0,0,0,.4), rgba(0,0,0,.1));
+  border-bottom: 1px solid var(--border);
+}
+.navbar-brand{
+  font-weight:800; letter-spacing:.3px;
+  background: linear-gradient(90deg,var(--brand),var(--brand-2));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.nav-link.active{ color:#fff !important }
+
+/* Hero container */
+.hero{
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0,0,0,.4);
+}
+
+/* Botón Glow estilo UIverse */
+.btn-glow{
+  --c1: var(--brand);
+  --c2: var(--brand-2);
+  border:1px solid var(--border);
+  color:#fff;
+  font-weight:600;
+  position:relative;
+  background: rgba(255,255,255,.05);
+  border-radius:12px;
+  padding:.6rem 1.2rem;
+  overflow:hidden;
+  z-index:0;
+  transition: all .3s ease; /* animación suave */
+}
+.btn-glow::before{
+  content:"";
+  position:absolute; inset:-3px;
+  background:conic-gradient(from 0deg,var(--c1),var(--c2),var(--c1));
+  filter:blur(20px); opacity:.4;
+  z-index:-1;
+  animation:spin 6s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Hover: efecto neón morado/cyan */
+.btn-glow:hover{
+  color:#fff;
+  box-shadow: 0 0 15px var(--brand), 0 0 25px var(--brand-2), 0 0 40px var(--brand);
+  background: linear-gradient(90deg, rgba(124,58,237,0.3), rgba(34,211,238,0.3));
+  border-color: var(--brand-2);
+}
+
+/* Cards tipo glassmorphism */
+.card-glass{
+  border:1px solid var(--border);
+  background: linear-gradient(145deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  border-radius:18px;
+  padding:1.2rem;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.card-glass:hover{
+  transform:translateY(-6px);
+  box-shadow:0 12px 35px rgba(0,0,0,.45);
+}
+
+/* Badges/chips */
+.badge-soft{
+  background: rgba(124,58,237,.18); 
+  color:#d8b4fe; 
+  border:1px solid rgba(124,58,237,.35);
+  font-size: .75rem;
+  padding: .2rem .5rem;
+  border-radius: .5rem;
+}
+.chip{
+  display:inline-flex; align-items:center; gap:.5rem; padding:.35rem .6rem;
+  border-radius:999px; border:1px solid var(--border); background:var(--glass);
+}
+.dot{
+  width:.6rem;height:.6rem;border-radius:999px;
+  background:linear-gradient(90deg,var(--brand),var(--brand-2));
+  display:inline-block;
+}
+
+/* Visor (iframe) con animación */
+.viewer{
+  width:100%; height:60vh; border:0; border-radius: 14px;
+  background: #0a0e16;
+  outline: 1px solid var(--border);
+  opacity:0; transform:scale(.97);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.viewer.active{
+  opacity:1; transform:scale(1);
+}
+
+/* Footer */
+footer{
+  border-top:1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));
+}
+.tiny{ font-size: .85rem; opacity:.85 }
+
+
+/* Navbar links underline hover */
+.nav-link {
+  position: relative;
+  color: #ccc;
+  transition: color .3s ease;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -4px;
+  width: 100%; height: 2px;
+  background: linear-gradient(90deg, var(--brand), var(--brand-2));
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .3s ease;
+}
+.nav-link:hover {
+  color: #fff;
+}
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
